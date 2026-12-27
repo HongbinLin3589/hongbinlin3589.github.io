@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Hongbin Lin at HKUST (Guangzhou) studies the controllability, faithfulness and monitorability of chain-of-thought reasoning, interpretable AI and AI for science. Selected papers, an interactive example and a short academic CV.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#050a13">
+<title>Hongbin Lin · AI Research</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="hongbin.webp">
+<link rel="stylesheet" href="style.css?v=8">
+<script>try{if(localStorage.getItem('hl-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script defer src="work.js?v=4"></script>
+<script defer src="three-stars.js?v=4"></script>
+<script defer src="haworthia.js?v=6"></script>
+<script defer src="site.js?v=6"></script>
+<script defer src="art.js?v=5"></script>
+</head>
+<body>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
+<header class="header">
+  <div class="wrap navbar">
+    <a class="signature" href="#home" aria-label="Hongbin Lin"><img src="mark.svg" alt="" width="64" height="46"></a>
+    <nav id="links" aria-label="Main">
+      <a href="#home" aria-current="location" data-zh="首页">Home</a>
+      <a href="#research" data-zh="研究方向">Research</a>
+      <a href="#publications" data-zh="论文">Publications</a>
+      <a href="#others" data-zh="其他">Others</a>
+      <a href="#about" data-zh="关于我">About</a>
+      <button type="button" id="show-garden" aria-haspopup="dialog" data-zh="瓦苇相册">Haworthia</button>
+      <a href="#contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="prefs">
+      <button id="locale" type="button" aria-label="切换到中文"><i data-i="globe"></i><span>中文</span></button>
+      <button id="theme" class="iconbtn" type="button" aria-label="Light mode"><i data-i="sun"></i></button>
+      <button id="hamburger" class="iconbtn" aria-label="Menu" aria-expanded="false" aria-controls="links" type="button"><i data-i="menu"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section id="home" class="hero" aria-labelledby="name">
+    <div class="gridlines"></div>
+    <div class="wrap intro">
+      <div class="profile">
+        <div class="identity">
+          <img class="headshot" src="hongbin.webp" width="624" height="832" fetchpriority="high" alt="Hongbin Lin">
+          <div class="who">
+            <p class="eyebrow" data-zh="人工智能研究者">AI RESEARCHER</p>
+            <h1 id="name">Hongbin Lin<span aria-hidden="true">.</span></h1>
+            <p class="affiliation"><span data-zh="研究助理">Research Assistant</span> <span class="at" data-zh=" · ">at</span> <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener" data-zh="香港科技大学（广州）">HKUST (Guangzhou)</a></p>
+            <p class="advisors" id="current-advisors">
+              <span data-zh="现任导师">Current advisors</span>
+              <span><a href="https://hkustai.github.io/" target="_blank" rel="noopener" data-zh="熊辉教授">Prof. Hui Xiong</a><span data-zh="、"> and </span><a href="https://yao.notion.site/" target="_blank" rel="noopener" data-zh="舒瑶教授">Prof. Yao Shu</a></span>
+            </p>
+          </div>
+        </div>
+        <p class="statement"><span data-zh="我研究大语言模型思维链（CoT）的">I study the </span><strong data-zh="可控性、忠实性与可监控性">controllability, faithfulness and monitorability</strong><span data-zh="。我尤其想知道，当模型学会按指令改变推理过程时，我们还能从它写下的步骤里看出它为什么这样回答吗？"> of chain-of-thought (CoT) reasoning in large language models. When a model learns to change its reasoning on request, can we still tell what led to its answer?</span></p>
+        <div class="socials">
+          <a href="mailto:hongbin.lin3589@gmail.com" class="btn primary"><i data-i="mail"></i><span data-zh="邮件">Email</span></a>
+          <a href="https://scholar.google.com/citations?user=u5kitCUAAAAJ" target="_blank" rel="noopener" class="btn"><i data-i="scholar"></i><span data-zh="谷歌学术">Google Scholar</span></a>
+          <a href="https://github.com/HongbinLin3589" target="_blank" rel="noopener" class="btn"><i data-i="github"></i>GitHub</a>
+          <a class="btn" id="cv" href="cv.html" target="_blank" rel="noopener"><i data-i="file"></i><span data-zh="简历">CV</span></a>
+        </div>
+      </div>
+      <div id="visual" class="visual" data-mode="stars">
+        <img class="cat" src="latent-cat.png" alt="" fetchpriority="low" width="1536" height="1024">
+        <canvas id="statue" aria-hidden="true"></canvas>
+        <div class="starshine"></div>
+        <div id="gravity" role="group" tabindex="0" aria-describedby="mass-help"></div>
+        <div id="cloud-view" role="group" tabindex="0" aria-describedby="cloud-tip"></div>
+      </div>
+      <div class="orbit-foot">
+      <div class="readings" id="masses">
+        <div class="mass-values" role="group"><span class="blue"><b>1.00</b>×</span><span class="orange"><b>1.00</b>×</span><span class="gold"><b>1.00</b>×</span></div>
+        <span id="mass-help" data-zh="移动鼠标或触摸星图，改变三颗星的质量">Move or touch the sky to change the masses</span>
+      </div>
+      <div class="plants" hidden>
+        <div class="species" role="group">
+          <button type="button" data-plant="0" data-zh="玉露" aria-pressed="true">Cooperi</button>
+          <button type="button" data-plant="1" data-zh="万象" aria-pressed="false">Maughanii</button>
+          <button type="button" data-plant="2" data-zh="寿" aria-pressed="false">Retusa</button>
+          <button type="button" data-plant="3" data-zh="玉扇" aria-pressed="false">Truncata</button>
+        </div>
+        <span id="cloud-tip" data-zh="拖动旋转 · 双击复位">Drag to rotate · Double-click to reset</span>
+      </div>
+      <div class="artcontrols">
+        <button class="art-link" id="open-photos" type="button" aria-haspopup="dialog" hidden><span data-zh="瓦苇实拍">Gallery</span><i data-i="expand"></i></button>
+        <button type="button" class="iconbtn" id="restart" aria-label="Reset system"><i data-i="reset"></i></button>
+        <div class="switcher" role="group" aria-label="Interactive illustration">
+          <button type="button" data-mode="cat" aria-pressed="false" aria-label="Point cloud cat" data-cn="点云猫"><i data-i="cat"></i></button>
+          <button type="button" data-mode="garden" aria-pressed="false" aria-label="Haworthia" data-cn="点云瓦苇"><i data-i="plant"></i></button>
+          <button type="button" data-mode="stars" aria-pressed="true" aria-label="Chaotic three-body system" data-cn="混沌三星系统"><i data-i="orbit"></i></button>
+        </div>
+        <button type="button" class="iconbtn" id="motion" aria-label="Pause animation"><i data-i="pause"></i></button>
+      </div>
+      </div>
+    </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+  </section>
+  <section class="wrap part" id="research">
+    <div class="section-head"><h2 data-zh="研究方向">Research interests</h2><div class="rule"></div></div>
+    <div class="topics">
+      <button type="button" class="topic" data-topic="reasoning">
+        <span class="drawing" id="r1"></span>
+        <span class="topicline"><strong data-zh="思维链推理">Chain-of-thought reasoning</strong><i data-i="plus"></i></span>
+        <span data-zh="我们能引导模型怎样推理吗？写下的思维链能否忠实反映推理过程，帮助我们发现错误？">Can we steer a model’s reasoning? Does its written trace reveal what it relied on, and can we use it to catch errors?</span>
+      </button>
+      <button type="button" class="topic" data-topic="interpretability">
+        <span class="drawing" id="r2"></span>
+        <span class="topicline"><strong data-zh="可解释人工智能">Interpretable AI</strong><i data-i="plus"></i></span>
+        <span data-zh="纠正模型的一个概念之后，它的判断会跟着改变吗？">If we correct a concept inside a model, will its decision change?</span>
+      </button>
+      <button type="button" class="topic" data-topic="science">
+        <span class="drawing" id="r3"></span>
+        <span class="topicline"><strong data-zh="AI 与科学发现">AI for science</strong><i data-i="plus"></i></span>
+        <span data-zh="验证的机会有限。下一次检查，最可能改变哪个科学判断？">When checks are costly, which one is most likely to change a scientific decision?</span>
+      </button>
+    </div>
+    <div class="experiment" id="experiment">
+      <div class="experiment-info">
+        <p class="eyebrow" data-zh="互动示例">INTERACTIVE EXAMPLE</p>
+        <h3 data-zh="答对了，就看对了吗？">Right answer, wrong evidence?</h3>
+        <p data-zh="冲浪板是什么颜色？如果板和海沫都是白色，盯错了地方也能答对。这是我在研究视觉语言模型时遇到的一个例子。">What color is the surfboard? I came across a case where a vision–language model answered “white” but selected the sea foam. Both were white.</p>
+        <p data-zh="试着改变板的颜色，再切换取色区域。哪次操作能暴露错误？">Try changing the board’s color and switching the region the answer comes from. Which change exposes the mistake?</p>
+        <small data-zh="这是一个按区域取色的示意实验，用来说明怎样检验证据。未调用真实模型。">This illustration reads the selected region’s color. It simulates a test of evidence use without running a model.</small>
+      </div>
+      <div class="lab">
+        <div class="scene">
+          <svg viewBox="0 0 510 185" role="img" aria-label="A surfboard floating beside a band of white sea foam">
+            <defs>
+              <linearGradient id="ocean" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#083a62"/><stop offset="1" stop-color="#0d789a"/></linearGradient>
+              <linearGradient id="curl" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#05648f"/><stop offset="1" stop-color="#33b1c9"/></linearGradient>
+              <pattern id="speck" height="25" width="30" patternUnits="userSpaceOnUse"><circle cx="4" cy="10" r="1" fill="white"/><circle cx="8" cy="13" r="1.4" fill="white"/><circle cx="23" cy="4" r=".8" fill="white"/></pattern>
+            </defs>
+            <path fill="url(#ocean)" d="M0 0H510V185H0Z"/>
+            <g stroke="#48cee7" stroke-opacity=".3" fill="none">
+              <path d="M0 128C52 138 126 141 206 80S380 14 414 0M0 139C90 167 162 136 217 95S341 36 380 32M0 28Q80 44 150 0M0 50Q80 72 157 0M0 174Q91 198 180 152"/>
+              <path d="M0 100Q70 130 157 76M42 84Q86 107 156 57M193 185Q291 98 365 97"/>
+            </g>
+            <path d="M174 185Q220 148 296 97T510 38V185Z" fill="url(#curl)"/>
+            <path d="M177 185Q217 151 237 151Q241 141 259 138Q263 126 278 128Q281 114 300 115Q291 107 317 100Q316 94 329 94Q332 80 361 83Q371 70 391 75Q404 60 419 65Q428 54 443 58Q459 49 471 55Q481 38 510 39V92Q492 90 479 105Q472 101 460 114Q431 106 405 124Q390 116 376 131Q351 123 330 151Q309 147 298 157Q280 157 255 185Z" fill="#f4fbff"/>
+            <path d="M170 185Q300 63 510 39V142Q396 116 271 185Z" fill="url(#speck)" opacity=".77"/>
+            <g transform="translate(174 87) rotate(-18)">
+              <path d="M-110-22Q34-41 112 4Q35 48-110 29Z" fill="#002d49" opacity=".53" transform="translate(1 6)"/>
+              <path id="board" d="M-110-25Q47-43 112 0Q47 43-110 25Q-104 1-110-25Z" fill="#f4fbff"/>
+              <path d="M-106 0H110M-80-27V27M-73-28V28" stroke="#22567c" stroke-width="1.6" opacity=".45"/>
+            </g>
+            <g fill="none" stroke="#ffdf80" stroke-width="2.5" stroke-linecap="square" id="selection"><path d="M0 17V0H17M0 45V62H17M97 0H114V17M114 45V62H97"/></g>
+          </svg>
+        </div>
+        <div class="settings">
+          <div><span data-zh="冲浪板颜色">Board color</span><div class="segments" id="paint"><button type="button" value="white" aria-pressed="true"><b></b><span data-zh="白色">White</span></button><button type="button" value="orange" aria-pressed="false"><b></b><span data-zh="橙色">Orange</span></button></div></div>
+          <div><span data-zh="取色区域">Evidence</span><div id="evidence" class="segments"><button type="button" value="foam" aria-pressed="true" data-zh="海沫">Sea foam</button><button type="button" value="board" aria-pressed="false" data-zh="冲浪板">Board</button></div></div>
+          <div class="result" aria-live="polite"><span id="answer"></span><strong id="outcome"></strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap part" id="publications">
+    <div class="section-head"><h2 data-zh="论文精选">Selected publications</h2><div class="rule"></div></div>
+    <div class="filters" role="group" aria-label="Filter papers by topic">
+      <button type="button" data-filter="all" aria-pressed="true" data-zh="全部">All</button>
+      <button type="button" data-filter="reasoning" aria-pressed="false" data-zh="模型推理">Reasoning</button>
+      <button type="button" data-filter="interpretability" aria-pressed="false" data-zh="可解释性">Interpretability</button>
+      <button type="button" data-filter="science" aria-pressed="false" data-zh="AI 与科学">AI for science</button>
+      <button type="button" data-filter="industrial" aria-pressed="false" data-zh="工业视觉">Industrial Vision</button>
+    </div>
+    <div id="papers" aria-live="polite"></div>
+  </section>
+  <section class="wrap part" id="others" aria-labelledby="others-title">
+    <div class="section-head"><h2 id="others-title" data-zh="其他">Others</h2><div class="rule"></div></div>
+    <div class="other-works">
+      <a class="other-work" href="neurips-2026.html">
+        <svg class="other-cover" aria-hidden="true" viewBox="0 0 520 160" fill="none">
+          <defs>
+            <radialGradient id="harbour-light" cy="68%" cx="60%" r="70%"><stop stop-color="#123e63"/><stop offset="1" stop-color="#081628"/></radialGradient>
+            <linearGradient id="shell-light" x2=".34" y2="1"><stop stop-color="#c8f5ff"/><stop offset="1" stop-color="#4285bc" stop-opacity=".5"/></linearGradient>
+            <pattern id="harbour-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".7" fill="#73c9ff" opacity=".26"/></pattern>
+          </defs>
+          <path fill="url(#harbour-light)" d="M0 0h520v160H0z"/>
+          <path fill="url(#harbour-dots)" d="M0 0h520v160H0z"/>
+          <path stroke="#a6e8ff" stroke-linecap="round" stroke-width="1.8" opacity=".68" d="M24 36h.3M97 74h.3M170 30h.3M243 100h.3M316 88h.3M389 92h.3M462 14h.3M15 50h.3M88 4h.3M161 72h.3M234 58h.3M307 60h.3M380 78h.3M453 14h.3M6 64h.3M79 32h.3M152 16h.3M225 16h.3M298 32h.3M371 64h.3M444 14h.3M517 78h.3M70 60h.3M143 58h.3M216 72h.3M289 4h.3M362 50h.3M435 14h.3M508 92h.3M61 88h.3M134 100h.3M207 30h.3M280 74h.3M353 36h.3"/>
+          <circle cx="388" cy="51" r="27" fill="#ffc380" opacity=".93"/>
+          <g stroke="#ffe8b8" opacity=".7"><path d="M364 61h127m-145 5h76M281 53h90m-44-4h25"/></g>
+          <path stroke="#62baff" stroke-width=".8" fill="#113156" opacity=".43" d="M6 119v-7h6v7h3v-24h7v24h4v-9h10v9h5v-26h15v26h6v-11h11v11h7v-28h9v28h8v-13h9v13h9v-30h11v30h10v-15h15v15h3v-32h10v32h4v-17h7v17h5v-34h6v34h6v-19h7v19h7v-36h10v36h8v-21h15v21h9v-38h11v38h10v-23h9v23h3v-8h9v8h4v-25h11v25h5v-10h15v10h6v-27h10v27h7v-12h7v12h8v-29h6v29h9v-14h7v14h10v-31h10v31h3v-16h15v16h4H6Z"/>
+          <g stroke-linejoin="round" stroke="#59c9fc">
+            <path stroke-width=".8" opacity=".68" d="M50 108V84L65 93.9M65 93.9V72.6L80 81.4M80 81.4V62.4L95 70.3M95 70.3V53.4L110 60.6M110 60.6V45.6L125 52.5M125 52.5V39L140 45.8M140 45.8V33.6L155 40.7M155 40.7V29.4L170 37M170 37V26.4L185 34.7M185 34.7V24.6L200 34M200 34V24L215 34.7M215 34.7V24.6L230 37M230 37V26.4L245 40.7M245 40.7V29.4L260 45.8M260 45.8V33.6L275 52.5M275 52.5V39L290 60.6M290 60.6V45.6L305 70.3M305 70.3V53.4L320 81.4M320 81.4V62.4L335 93.9M335 93.9V72.6L350 108M80 81.4V87M95 70.3V87M110 60.6V87M125 52.5V87M140 45.8V87M155 40.7V87M170 37V87M185 34.7V87M200 34V87M215 34.7V87M230 37V87M245 40.7V87M260 45.8V87M275 52.5V87M290 60.6V87M305 70.3V87M320 81.4V87"/>
+            <path stroke="#aff1ff" stroke-width="1.6" d="M50 84Q200 -36 350 84M50 108Q200 -40 350 108M0 87H372"/>
+            <path d="M0 91H372M200 23V12l10 2v4l-10-2M0 120H520"/>
+            <path id="harbour-pylon" d="M30 119l2-44h3v-6h10v6h3l2 44ZM36 119V98q4-7 8 0v21" fill="#102b48"/>
+            <use href="#harbour-pylon" x="320"/>
+          </g>
+          <g stroke="#c3efff" stroke-width="1" stroke-linejoin="round" fill="url(#shell-light)">
+            <path d="M327 116Q320 100 298 87Q344 90 358 116Z"/>
+            <path d="M354 116Q349 98 322 71Q372 72 392 116Z"/>
+            <path d="M387 116Q378 74 346 47Q403 53 427 116Z"/>
+            <path d="M397 116Q413 83 458 77Q438 97 436 116Z"/>
+            <path d="M432 116Q452 94 484 97Q471 105 466 116Z"/>
+            <path stroke-width=".8" d="M346 47Q392 81 397 116M458 77Q424 98 415 116M322 71Q356 89 367 116M298 87Q326 97 337 116" fill="none"/>
+            <path fill="#3c81af" d="M315 116h162v5H315zM298 121h191v4H298z"/>
+          </g>
+          <g stroke-linecap="round">
+            <path stroke="#6dd7ff" stroke-width="1.4" opacity=".56" d="M4 125h6M87 151h13M170 125h20M253 152h27M336 127h34M419 155h41M502 131h11M66 125h18M149 137h25M232 132h32M315 145h39M398 141h9M481 155h16M45 152h23M128 132h30M211 130h37M294 146h7M377 145h14M460 127h21M24 127h28M107 145h35M190 146h42M273 130h12M356 132h19M439 152h26M3 155h33M86 141h40M169 145h10M252 132h17M335 137h24M418 125h31M501 131h38M65 155h8M148 127h15M231 152h22M314 125h29M397 151h36M480 125h6"/>
+            <path stroke="#ffc380" stroke-width="2" d="M365 130h47m-34 6h48m-64 6h36m-14 6h17m-20 7h4"/>
+          </g>
+        </svg>
+        <span class="venue">NeurIPS 2026 · Sydney</span>
+        <h3 data-zh="在算力、神谕与理解之间">Between Compute, Oracles and Understanding</h3>
+        <span class="other-credit" data-zh="Hongbin Lin · 参会随笔">Hongbin Lin · Conference essay</span>
+        <p data-zh="小模型上的发现能推广到多大？一份能被机器验证、却没人能讲清楚的证明，教会了我们什么？这是我从悉尼带回来的五个问题中的两个。">How far do findings on small models travel? What do we learn from a proof we can check but can’t explain? Two of the five questions I brought home from Sydney.</p>
+        <span class="other-action"><span data-zh="阅读英文随笔">Read the essay</span><i data-i="right"></i></span>
+      </a>
+      <a class="other-work" href="https://eccv-art-26.github.io/pieces/grain-as-note-a-bio-tangible-interface-for-interspecies-co-c/" target="_blank" rel="noopener">
+        <svg class="other-cover" aria-hidden="true" viewBox="0 0 520 160" fill="none">
+          <defs>
+            <radialGradient id="grain-light" cx="29%" cy="65%" r="76%"><stop stop-color="#204751"/><stop offset="1" stop-color="#071827"/></radialGradient>
+            <linearGradient id="score-paper" x2="0" y2="1"><stop stop-color="#fcf0c9"/><stop offset="1" stop-color="#baa579"/></linearGradient>
+            <pattern id="grain-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path stroke="#80d8db" d="M0 0h20v20" opacity=".22"/></pattern>
+          </defs>
+          <path fill="url(#grain-light)" d="M0 0h520v160H0z"/>
+          <path fill="url(#grain-grid)" d="M0 0h520v160H0z"/>
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#175066" stroke="#7adae1" d="M-5 63Q21 44 47 43Q76 40 95 61L110 96Q82 82 63 113L45 151L-5 166Z"/>
+            <path stroke="#6feae0" opacity=".73" d="M15 74Q11 82 -5 129Q22 84 30 65M23 69Q20 82 3 153Q29 84 37 62M31 64Q29 82 11 114Q36 84 44 59M39 59Q38 82 19 115Q43 84 51 56M47 54Q47 82 27 153Q50 84 58 53M55 49Q56 82 35 127Q57 84 65 50M63 44Q65 82 43 106Q64 84 72 47M71 49Q74 82 51 146Q71 84 79 50M79 54Q83 82 59 141Q78 84 86 53"/>
+            <path fill="#132f42" stroke="#83edec" d="M61 50Q97 32 116 70L127 93L99 100Q76 95 77 79Q70 90 52 89Q64 80 61 73L42 78L53 61L31 63Q44 53 61 50Z"/>
+            <path stroke="#ffab7c" fill="#fd7343" d="M68 47Q81 42 78 13Q94 18 97 37Q110 31 112 16Q123 30 116 48Q128 48 136 37Q141 64 122 67Q135 70 146 62Q142 86 121 83Q110 52 68 47Z"/>
+            <path fill="#f6744a" stroke="#ffb576" d="M106 91Q113 119 93 122Q79 121 89 111L103 93Z"/>
+            <path fill="#ffbc60" stroke="#ffe1a8" d="M112 96L124 84Q139 89 148 118L126 104Z"/>
+            <path stroke="#99562e" d="M120 92L147 117"/>
+            <circle cx="100" cy="73" r="9" stroke="#ffc474" stroke-width="2"/><circle cx="100" cy="73" r="5" fill="#fcd890"/><circle cx="102" cy="75" r="3" fill="#122433"/>
+            <path stroke="#b7efff" stroke-width="1.3" d="M86 62Q94 56 106 63M88 79Q92 86 103 87"/>
+            <path stroke="#9cfaff" d="M128 111v-7h7M128 137v7h7M164 104h7v7M171 137v7h-7"/>
+            <ellipse fill="#ffda73" rx="7" ry="3.4" transform="translate(149 125) rotate(-26)"/>
+          </g>
+          <g><ellipse fill="#ffbea1" rx="3" ry="2.2" transform="translate(162 136.4) rotate(0)"/><ellipse fill="#ffcd5b" rx="5" ry="2.2" transform="translate(233 42.400000000000006) rotate(61)"/><ellipse fill="#a8ffe9" rx="3" ry="2.2" transform="translate(304 16.5) rotate(122)"/><ellipse fill="#48b6ff" rx="5" ry="2.2" transform="translate(232 65) rotate(3)"/><ellipse fill="#77ef9a" rx="3" ry="2.2" transform="translate(303 39) rotate(64)"/><ellipse fill="#ffbea1" rx="5" ry="2.2" transform="translate(231 87.5) rotate(125)"/><ellipse fill="#ffcd5b" rx="3" ry="2.2" transform="translate(302 61.6) rotate(6)"/><ellipse fill="#a8ffe9" rx="5" ry="2.2" transform="translate(230 42) rotate(67)"/><ellipse fill="#48b6ff" rx="3" ry="2.2" transform="translate(301 16.099999999999994) rotate(128)"/><ellipse fill="#77ef9a" rx="5" ry="2.2" transform="translate(229 64.5) rotate(9)"/><ellipse fill="#ffbea1" rx="3" ry="2.2" transform="translate(300 38.599999999999994) rotate(70)"/><ellipse fill="#ffcd5b" rx="5" ry="2.2" transform="translate(228 87) rotate(131)"/><ellipse fill="#a8ffe9" rx="3" ry="2.2" transform="translate(299 61.099999999999994) rotate(12)"/><ellipse fill="#48b6ff" rx="5" ry="2.2" transform="translate(227 41.599999999999994) rotate(73)"/><ellipse fill="#77ef9a" rx="3" ry="2.2" transform="translate(298 15.599999999999994) rotate(134)"/><ellipse fill="#ffbea1" rx="5" ry="2.2" transform="translate(226 64.1) rotate(15)"/><ellipse fill="#ffcd5b" rx="3" ry="2.2" transform="translate(297 38.2) rotate(76)"/><ellipse fill="#a8ffe9" rx="5" ry="2.2" transform="translate(225 86.6) rotate(137)"/><ellipse fill="#48b6ff" rx="3" ry="2.2" transform="translate(296 60.7) rotate(18)"/><ellipse fill="#77ef9a" rx="5" ry="2.2" transform="translate(224 41.099999999999994) rotate(79)"/><ellipse fill="#ffbea1" rx="3" ry="2.2" transform="translate(295 15.200000000000003) rotate(140)"/><ellipse fill="#ffcd5b" rx="5" ry="2.2" transform="translate(223 63.599999999999994) rotate(21)"/><ellipse fill="#a8ffe9" rx="3" ry="2.2" transform="translate(294 37.7) rotate(82)"/></g>
+          <g transform="rotate(-12 400 80)">
+            <path stroke="#ffe6b4" fill="url(#score-paper)" d="M301 50h260v72H301l-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7Z"/>
+            <path stroke="#5f6c69" stroke-width="3" stroke-dasharray="3 8" d="M311 57h252M311 115h252"/>
+            <path stroke="#675b40" opacity=".24" stroke-width=".7" d="M304 66h249M304 76h249M304 86h249M304 96h249M304 106h249"/>
+            <path stroke="#102638" stroke-width="7" stroke-linecap="round" d="M319 96h1m13-20h1m13-10h1m14 29h1m15 10h1m11-19h1m11-10h1m19 10h1m13 10h1m14-10h1m20 20h1m15-30h1m15 20h1m14-30h1m17 20h1"/>
+          </g>
+        </svg>
+        <span class="venue">ECCV 2026 · Art Gallery</span>
+        <h3>Grain as Note</h3>
+        <span class="other-credit" data-zh="Xia Liu 与 Hongbin Lin · 互动装置">Xia Liu &amp; Hongbin Lin · Interactive installation</span>
+        <p data-zh="观众撒下五种谷物，公鸡自由啄食。我们用计算机视觉捕捉每次落喙的位置，按五行的对应关系在纸带上打孔，由八音盒现场演奏。">Visitors scatter five kinds of grain. We use computer vision to track a rooster’s pecks and a mapping inspired by the Five Elements to punch holes in a paper roll. A music box plays the result.</p>
+        <span class="other-action"><span data-zh="前往 ECCV 艺术展">View at ECCV Art Gallery</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+      </a>
+    </div>
+  </section>
+  <section class="wrap part" id="about">
+    <div class="section-head"><h2 data-zh="关于我">About me</h2><div class="rule"></div></div>
+    <div class="bio">
+      <div>
+          <p id="collaborators">
+            <span lang="zh-CN">我与清华大学的<a href="https://scholar.google.com/citations?user=a42rIigAAAAJ" target="_blank" rel="noopener">聂振国教授</a>、MBZUAI 的<a href="https://lijie-hu.github.io/" target="_blank" rel="noopener">胡丽杰教授</a>、香港中文大学博士后<a href="https://thea-hsu.github.io/" target="_blank" rel="noopener">徐欣月</a>，以及萨尔大学和 CISPA 的<a href="https://cispa.de/en/people/c01xuju" target="_blank" rel="noopener">许镌圭</a>保持密切合作。</span>
+            <span lang="en">I collaborate closely with <a href="https://scholar.google.com/citations?user=a42rIigAAAAJ" target="_blank" rel="noopener">Prof. Zhenguo Nie</a> (Tsinghua University), <a href="https://lijie-hu.github.io/" target="_blank" rel="noopener">Prof. Lijie Hu</a> (MBZUAI), <a href="https://thea-hsu.github.io/" target="_blank" rel="noopener">Xinyue Xu</a> (a postdoctoral fellow at CUHK), and <a href="https://cispa.de/en/people/c01xuju" target="_blank" rel="noopener">Juangui Xu</a> (Saarland University and CISPA).</span>
+          </p>
+        <p data-zh="高中参加物理竞赛时，我喜欢先凭直觉猜一个答案，再想办法证明它。本科选了数学，因为我想把后半件事做得更好。">In high school physics competitions, I liked to guess the answer first and then work out why it had to be true. I chose mathematics at university to get better at the second part.</p>
+        <p data-zh="现在我常常把这个习惯用在模型上。看到一句有说服力的解释，我会想，如果拿掉它提到的那条证据，模型还会给出同一个答案吗？">These days I turn that habit on AI models. When a model offers a convincing explanation, I want to take away the evidence it mentions and see if the answer changes.</p>
+        <p class="aside" data-zh="我把对物理的这份兴趣留在了首页。试着移动鼠标，稍微改变三颗星的质量，再看它们下一次相遇时会走向哪里。">The three stars at the top of this page are a nod to those physics competitions. Move your pointer to change their masses, then watch what happens the next time they meet.</p>
+        <button class="garden-link" id="physics" type="button"><i data-i="orbit"></i><span data-zh="试试三星系统">Explore the three-body system</span></button>
+      </div>
+      <div class="facts">
+        <h3 data-zh="教育经历">Education</h3>
+        <div>
+          <span data-zh="人工智能哲学硕士">MPhil in Artificial Intelligence</span><small>2025</small>
+          <p data-zh="香港科技大学">Hong Kong University of Science and Technology</p>
+          <p class="advisors" id="mphil-advisors">
+            <span data-zh="硕士导师">MPhil advisors</span>
+            <span><a href="https://hkustai.github.io/" target="_blank" rel="noopener" data-zh="熊辉教授">Prof. Hui Xiong</a><span data-zh="、"> and </span><a href="https://www.yingcong.me/" target="_blank" rel="noopener" data-zh="陈颖聪教授">Prof. Ying-Cong Chen</a></span>
+          </p>
+        </div>
+        <div><span data-zh="数学理学学士">BSc in Mathematics</span><small>2023</small><p data-zh="广州大学">Guangzhou University</p></div>
+        <h3 data-zh="学术服务">Academic service</h3>
+        <div><span>NeurIPS · Top Reviewer</span><small>2026</small></div>
+        <div><span>ICML · Gold Reviewer Award</span><small>2026</small></div>
+      </div>
+    </div>
+    <button type="button" id="garden" aria-haspopup="dialog">
+      <span class="garden-copy">
+        <strong><span data-zh="我的瓦苇花园 · ">Growing </span><em>Haworthia</em></strong>
+        <span data-zh="这些瓦苇是我用自己搭的自动养护系统养出来的。我最喜欢逆着光拍它们，叶尖透亮，细细的纹路也跟着显出来。">I grow these succulents with an automated setup I built. I like to photograph them against the light, when the fine lines in their translucent leaves stand out.</span>
+        <span class="garden-link"><i data-i="plant"></i><span data-zh="查看 9 张实拍">View 9 photos</span><i data-i="right"></i></span>
+      </span>
+      <span class="film" aria-hidden="true"><img src="succulent-4.webp" alt="" width="140" height="140" loading="lazy"><img src="succulent-8.webp" alt="" width="140" height="140" loading="lazy"><img src="succulent-1.webp" alt="" width="140" height="140" loading="lazy"><img src="succulent-6.webp" alt="" width="140" height="140" loading="lazy"></span>
+    </button>
+  </section>
+  <section id="contact" class="contact">
+    <div class="wrap contact-inner">
+      <div><h2 data-zh="联系我">Get in touch</h2><p data-zh="如果你有让模型答对却用错证据的例子，我很想听听。">Found a case where a model got the right answer for the wrong reason? I’d love to hear about it.</p></div>
+      <div class="mailbox"><a href="mailto:hongbin.lin3589@gmail.com">hongbin.lin3589@gmail.com</a><button type="button" id="copy-email" class="iconbtn" aria-label="Copy email"><i data-i="copy"></i></button><small role="status"></small></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Hongbin Lin</span><a href="#home" data-zh="返回顶部">Back to top</a></footer>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-inner"><button type="button" id="dismiss" class="iconbtn" aria-label="Close"><i data-i="close"></i></button><div id="detail-body"></div></div></dialog>
+<dialog id="gallery" aria-labelledby="album-title">
+  <div class="lightbox">
+    <div class="album-head">
+      <h3 id="album-title"><span data-zh="瓦苇相册 · ">My </span><em>Haworthia</em><span data-zh=""> collection</span></h3>
+      <button type="button" id="album-close" class="iconbtn" autofocus><i data-i="close"></i></button>
+    </div>
+    <div class="frame">
+      <img id="photo" alt="">
+      <button type="button" id="prev" class="iconbtn"><i data-i="left"></i></button>
+      <button type="button" id="next" class="iconbtn"><i data-i="right"></i></button>
+    </div>
+    <div class="legend" aria-live="polite" aria-atomic="true"><span id="caption"></span><span id="counter"></span></div>
+    <div class="strip" role="group">
+      <button type="button"><img src="succulent-1.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-2.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-3.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-4.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-5.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-6.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-7.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-8.webp" alt="" width="72" height="72" loading="lazy"></button>
+      <button type="button"><img src="succulent-9.webp" alt="" width="72" height="72" loading="lazy"></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
