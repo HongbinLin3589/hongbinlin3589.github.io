@@ -9,7 +9,7 @@ const works=[
  authors:'Hongbin Lin, Chenyang Ren, Juangui Xu, Zhengyu Hu, Cheng-Long Wang, Yao Shu, Hui Xiong, Jingfeng Zhang, Di Wang, Lijie Hu',
  url:'https://arxiv.org/abs/2601.00451'},
  {type:'science',venue:'Preprint · 2026',title:'ProteoCraft: Protein Design as Proposal-Verification Search',
- authors:'Fang Wu, Hongbin Lin, Bingchen Duan, Li Erran Li, et al.',
+ authors:'Fang Wu, Hongbin Lin, Bingchen Duan, Li Erran Li, Yuchen Wang, Mingxuan Cao, Yijun Ma, Yunxiang Mo, Yanchao Li, Kuan Pang, Juangui Xu, Zehong Wang, Xinyue Xu, Hanqun Cao, Dongwei Jiang, Jian Ma, Kejun Ying, Guanlue Li, Mingran Cao, Tianfan Fu, Yao Shu, Jure Leskovec, Yejin Choi',
  url:'https://arxiv.org/abs/2611.03963'},
  {type:'reasoning',venue:'NeurIPS 2026',title:'AR1-ZO: Topology-Aware Rank-1 Zeroth-Order Queries for High-Rank LoRA Fine-Tuning',
  authors:'Ziye Chen, Hongbin Lin, Chenyu Zhang, Xiangda Yan, Yongjie Yang, Yao Shu',
