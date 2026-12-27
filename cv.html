@@ -1,12 +1,37 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hongbin Lin · Academic CV</title><link rel="icon" href="mark.svg">
+<script>
+(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function syncTheme() {
+    let choice;
+    try { choice = localStorage.getItem('hl-appearance') } catch {}
+    document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+      ? choice : (system.matches ? 'dark' : 'light');
+  }
+  syncTheme();
+  system.addEventListener('change', syncTheme);
+  window.addEventListener('storage', syncTheme);
+  window.addEventListener('pageshow', syncTheme);
+})();
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;color:#101f32;background:#edf2f8}main,nav{width:min(94%,930px);margin:auto}nav,header,.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}nav{padding:18px 0;align-items:center}main{background:white;padding:6%;margin-bottom:55px;padding:clamp(22px,5.8vw,70px)}a{color:#105d98;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1{font-size:2.7em;line-height:1.16;letter-spacing:-.04em}h2{color:#105d98;font-size:1.03em;text-transform:uppercase;letter-spacing:.1em;margin:1.35em 0 .56em;padding-bottom:4px;border-bottom:1px solid #bccbd9}h3{font-size:1.02em;line-height:1.33}h3 a{color:inherit}.paper{margin:1em 0;break-inside:avoid}.venue,.authors{font-size:.92em;color:#3f556e}.venue{font-weight:600;color:#126697}.authors{margin-top:.2em}.row+.row{margin-top:.48em}button{padding:10px 16px;color:white;background:#105d98;border-radius:6px;cursor:pointer;border:0;font:inherit}header div:last-child{text-align:right}header{align-items:center}.role{margin-top:7px}.row span:last-child{white-space:nowrap}
 @media screen and (max-width:680px){header,.row{display:block}header div:last-child{text-align:left}body{font-size:15px}h1{font-size:2.15em}.row span{display:block}button{font-size:14px}}
 @page{size:A4;margin:14mm 16mm}
 @media print{body{font:10.4pt/1.31 Arial,sans-serif;background:white}nav{display:none}main{width:auto;padding:0;margin:0}h1{font-size:2.2em}h2{margin:1.1em 0 .36em}.paper{margin:.72em 0}h3{font-size:1em}.authors,.venue{font-size:.87em}}
 @media print{body{font-size:11pt;line-height:1.36}h2{margin:1.14em 0 .48em}.paper{margin:.98em 0}.paper:nth-child(6){break-before:page}.paper:nth-child(6):before{content:"Selected papers (continued)";display:block;font-size:1.03em;font-weight:bold;text-transform:uppercase;letter-spacing:.1em;color:#105d98;border-bottom:1px solid #bccbd9;padding-bottom:4px;margin-bottom:.75em}h2{break-after:avoid}}
+
+@media screen {
+  html[data-theme=dark] {color-scheme:dark}
+  [data-theme=dark] body {background:#060a12;color:#f4f7ff}
+  [data-theme=dark] main {background:#0b121f}
+  [data-theme=dark] :is(a,h2,.venue) {color:#62d6ff;border-color:#2a3a50}
+  [data-theme=dark] h3 a {color:inherit}
+  [data-theme=dark] .authors {color:#b6c5d9}
+  [data-theme=dark] button {color:#081729;background:#62d6ff}
+}
 </style></head><body>
 <nav><a href="index.html">Hongbin Lin</a><button type="button" onclick="window.print()">Print / Save PDF</button></nav>
 <main>
@@ -20,6 +45,8 @@
 <div class="row"><span><strong>MBZUAI</strong> · Interpretable machine learning</span><span>Research Assistant</span></div>
 <div class="row"><span><strong>Tsinghua University</strong> · Industrial vision and computational imaging</span><span>Research Intern</span></div>
 <h2>Selected papers</h2><div id="papers"></div>
-<h2>Academic service</h2><p>NeurIPS 2026 Top Reviewer · ICML 2026 Gold Reviewer Award</p><p>Reviewer for ICLR, ICML, NeurIPS, IEEE TIP, IEEE TII and ACM TKDD.</p>
+<h2>Academic service</h2><p>NeurIPS 2026 Top Reviewer · ICML 2026 Gold Reviewer Award</p>
+<p>Conference reviewer for ICLR, ICML and NeurIPS.</p>
+<p>Journal reviewer for IEEE TIP, IEEE TII and ACM TKDD.</p>
 </main><script src="work.js?v=4"></script><script>document.getElementById('papers').innerHTML=makePapers('all',false,true)</script></body></html>
 

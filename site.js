@@ -54,12 +54,58 @@ for(const group of ['paint','evidence']){$$('#'+group+' button').forEach(btn=>bt
  if(group==='paint')orange=btn.value==='orange';else foam=btn.value==='foam';experiment()
 })}
 function label(id,v,svg){const b=$(id);b.setAttribute('aria-label',v);b.title=v;if(svg)b.innerHTML=icon(svg)}
+const themeButton=$('#theme'),themeOptions=$('#theme-options'),appearanceChoices=$$('[data-appearance]');
+let appearance=initialAppearance;
+function renderAppearance(){
+ const selected=appearanceChoices.find(b=>b.dataset.appearance===appearance);
+ const scheme=resolveTheme(appearance);
+ light=scheme==='light';
+ document.documentElement.dataset.theme=scheme;
+ $('meta[name=theme-color]').content=light?'#ffffff':'#050a13';
+ const caption=tr('Appearance','外观');
+ label('#theme',caption+' · '+selected.textContent.trim());
+ themeButton.replaceChildren(selected.querySelector('svg').cloneNode(true));
+ themeOptions.setAttribute('aria-label',caption);
+ mark(appearanceChoices,'appearance',appearance);
+}
+function updateAppearance(value){
+ appearance=value;
+ renderAppearance();
+ document.dispatchEvent(new Event('visualsettings'));
+}
+function toggleAppearance(open,restore=false){
+ themeOptions.hidden=!open;
+ themeButton.setAttribute('aria-expanded',String(open));
+ if(open)themeOptions.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ else if(restore)themeButton.focus({preventScroll:true});
+}
+themeButton.onclick=()=>toggleAppearance(themeOptions.hidden);
+appearanceChoices.forEach(b=>b.onclick=()=>{
+ saved('appearance',b.dataset.appearance);
+ updateAppearance(b.dataset.appearance);
+ toggleAppearance(false,true);
+});
+$('.appearance').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!themeOptions.hidden){e.preventDefault();toggleAppearance(false,true)}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();
+  if(themeOptions.hidden)return toggleAppearance(true);
+  const n=appearanceChoices.length;
+  appearanceChoices[(appearanceChoices.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+n)%n].focus();
+ }
+});
+for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+ if(!themeOptions.hidden&&!e.target.closest('.appearance'))toggleAppearance(false)
+});
+systemDark.addEventListener('change',()=>{if(appearance==='system')updateAppearance(appearance)});
+window.addEventListener('storage',e=>{
+ if(e.key==='hl-appearance'||e.key===null)updateAppearance(appearancePreference());
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)updateAppearance(appearancePreference())});
 function configure(){
  document.documentElement.lang=cn?'zh-CN':'en';
- document.documentElement.dataset.theme=light?'light':'dark';
- $('meta[name=theme-color]').content=light?'#f9fcff':'#050a13';
+ renderAppearance();
  document.body.classList.toggle('paused',paused);
- label('#theme',light?tr('Dark mode','切换到深色'):tr('Light mode','切换到浅色'),light?'moon':'sun');
  label('#motion',paused?tr('Play animation','播放动画'):tr('Pause animation','暂停动画'),paused?'play':'pause');
  label('#dismiss',tr('Close','关闭'));label('#copy-email',tr('Copy email','复制邮箱'));label('#hamburger',tr('Menu','菜单'));
  label('#locale',tr('切换到中文','Switch to English'));$('#locale span').textContent=tr('中文','EN');
@@ -178,6 +224,7 @@ photo.addEventListener('touchend',e=>{
 },{passive:true});
 function translate(){
  $$('[data-zh]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
+ $('#world-map').alt=tr('Flag Counter — visitor map and total homepage views','Flag Counter 访客分布地图与主页累计浏览量');
  artButtons.forEach(b=>b.setAttribute('aria-label',tr(b.dataset.en,b.dataset.cn)));
  $('.switcher').setAttribute('aria-label',tr('Switch illustration','切换插画'));
  $('.filters').setAttribute('aria-label',tr('Filter papers by topic','按主题筛选论文'));
@@ -196,7 +243,6 @@ $('#locale').onclick=()=>{
   history.replaceState(history.state,'',url);
  }
 };
-$('#theme').onclick=()=>{light=!light;saved('theme',light?'light':'dark');configure()};
 $('#motion').onclick=()=>{paused=!paused;saved('paused',String(paused));configure()};
 function menu(open){$('#links').classList.toggle('open',open);$('#hamburger').setAttribute('aria-expanded',open);$('#hamburger').innerHTML=icon(open?'close':'menu')}
 $('#hamburger').onclick=()=>menu(!$('#links').classList.contains('open'));
@@ -217,4 +263,19 @@ $('#copy-email').onclick=async()=>{
  clearTimeout(clear);clear=setTimeout(()=>message.textContent='',2600)
 };
 translate();navstate();setArt(location.hash==='#haworthia'?'garden':'stars');
+// Load one counter image per public page view. Neither previews nor theme and language changes count.
+if(location.origin==='https://hongbinlin3589.github.io'){
+ const map=$('#world-map');
+ const loadMap=()=>{
+  if(document.visibilityState!=='visible')return;
+  document.removeEventListener('visibilitychange',loadMap);
+  map.onload=()=>{
+   map.hidden=false;
+   $('.map-status').hidden=true;
+  };
+  map.src='https://s05.flagcounter.com/map/OG2b/size_s/txt_0A3154/border_FFFFFF/pageviews_1/viewers_3/flags_0/';
+ };
+ if(document.visibilityState==='visible')loadMap();
+ else document.addEventListener('visibilitychange',loadMap);
+}
 addEventListener('hashchange',()=>{if(location.hash==='#haworthia'){setArt('garden');$('#home').scrollIntoView()}});

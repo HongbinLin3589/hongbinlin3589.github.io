@@ -7,7 +7,22 @@
   <meta name="description" content="Hongbin Lin’s five reflections from NeurIPS 2026 on model scale, universities, verified feedback, machine proofs and choosing a research career.">
   <meta name="author" content="Hongbin Lin">
 
-  <style>
+  <script>
+(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function syncTheme() {
+    let choice;
+    try { choice = localStorage.getItem('hl-appearance') } catch {}
+    document.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+      ? choice : (system.matches ? 'dark' : 'light');
+  }
+  syncTheme();
+  system.addEventListener('change', syncTheme);
+  window.addEventListener('storage', syncTheme);
+  window.addEventListener('pageshow', syncTheme);
+})();
+</script>
+<style>
     :root {
       --bg-paper: #FAF8F4;
       --bg-card: #FFFFFF;
@@ -1133,6 +1148,67 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 @media print{.chart-scroll,.matrix-wrap{overflow:visible!important}.chart-scroll svg,.matrix-table{min-width:0!important}.tab-pane{display:block!important}.tab-bar{display:none}.sizes{break-inside:avoid}.matrix-table{font-size:8pt!important}.meter{white-space:normal!important}}
 
+
+@media screen {
+  html[data-theme=dark] {
+    color-scheme: dark;
+    --bg-paper:#080e19;
+    --bg-card:#101a2a;
+    --bg-tinted:#162337;
+    --border-hairline:#243449;
+    --border-strong:#3c506c;
+    --ink-primary:#f1f5fc;
+    --ink-secondary:#c6d2e2;
+    --ink-muted:#a5b6cc;
+    --accent-cobalt:#88c9ff;
+    --accent-cobalt-soft:#132d49;
+    --accent-cobalt-border:#395778;
+    --accent-terracotta:#ffa68e;
+    --accent-terracotta-soft:#392630;
+    --accent-terracotta-border:#804735;
+    --accent-emerald:#7ee2be;
+    --accent-emerald-soft:#102e30;
+    --accent-emerald-border:#2f655c;
+    --accent-gold:#f1c574;
+    --accent-gold-soft:#342c1f;
+  }
+  html[data-theme=dark] .topbar {background:rgb(8 14 25 / .94)}
+  [data-theme=dark] :is(.progress-track,.meter-track,.barrow>div) {background:var(--border-hairline)}
+  [data-theme=dark] :is(.editorial-figure figcaption,.thesis-item,.viz-subpanel,.matrix-table th,.tab-bar,footer) {background:var(--bg-tinted)}
+  [data-theme=dark] .moat-row.gap {background:var(--accent-terracotta-soft)}
+  [data-theme=dark] :is(.moat-row.barrier,.takeaway-box,.refs-grid li:target) {background:var(--accent-emerald-soft)}
+  [data-theme=dark] :is(.prose p,.matrix-note,.sizes .fine) {color:var(--ink-secondary)}
+  [data-theme=dark] .takeaway-box p {color:var(--ink-primary)}
+  [data-theme=dark] .sizes {background:var(--bg-card);color:var(--ink-secondary);border-color:var(--border-strong);border-top-color:var(--accent-cobalt)}
+  [data-theme=dark] .sizes .paper-count {background:var(--accent-cobalt-soft);border-color:var(--accent-cobalt)}
+  [data-theme=dark] .sizes .evidence-links {border-color:var(--border-strong)}
+  [data-theme=dark] .barrow:nth-child(2) i {background:var(--accent-cobalt)}
+  html[data-theme=dark] :is(.brand,.sizes h3,.sizes h4,.scale-label,.barrow:nth-child(2),.sizes a,.refs-grid a,.footer-note a,.foot a) {color:var(--accent-cobalt);text-decoration-color:#6380b7}
+  [data-theme=dark] .chart-scroll {scrollbar-color:var(--border-strong) transparent}
+  [data-theme=dark] :focus-visible {outline-color:var(--accent-cobalt)}
+
+  /* Preserve light labels on the solid blocks in the original diagrams. */
+  [data-theme=dark] rect[fill="#FFFFFF"] {fill:var(--bg-card)}
+  [data-theme=dark] [fill="#F3EFE7"] {fill:var(--bg-tinted)}
+  [data-theme=dark] [fill="#EEF2FA"] {fill:var(--accent-cobalt-soft)}
+  [data-theme=dark] [fill="#EDF7F3"] {fill:var(--accent-emerald-soft)}
+  [data-theme=dark] [fill="#FCF1EE"] {fill:var(--accent-terracotta-soft)}
+  [data-theme=dark] [fill="#FDF7EC"] {fill:var(--accent-gold-soft)}
+  [data-theme=dark] [fill="#181A1F"] {fill:var(--ink-primary)}
+  [data-theme=dark] :is([fill="#4B515B"],[fill="#525760"]) {fill:var(--ink-secondary)}
+  [data-theme=dark] [fill="#767C86"] {fill:var(--ink-muted)}
+  [data-theme=dark] [stroke="#181A1F"] {stroke:var(--ink-primary)}
+  [data-theme=dark] :is([stroke="#D2C9B8"],[stroke="#E5DFD3"],[stroke="#EAE5DA"]) {stroke:var(--border-strong)}
+  [data-theme=dark] [fill="#C7D4F0"] {fill:#50709a}
+  [data-theme=dark] [fill="#1E3A8A"]:not(.solid) {fill:var(--accent-cobalt)}
+  [data-theme=dark] [stroke="#1E3A8A"] {stroke:var(--accent-cobalt)}
+  [data-theme=dark] [fill="#1B6B56"]:not(.solid) {fill:var(--accent-emerald)}
+  [data-theme=dark] [stroke="#1B6B56"] {stroke:var(--accent-emerald)}
+  [data-theme=dark] :is([fill="#B53E26"],[fill="#C84B31"]:not(.solid)) {fill:var(--accent-terracotta)}
+  [data-theme=dark] [stroke="#C84B31"] {stroke:var(--accent-terracotta)}
+  [data-theme=dark] :is([fill="#B07D2B"],[fill="#9A6B1F"]) {fill:var(--accent-gold)}
+}
+@media print {html {background:white}}
 </style>
 </head>
 <body>
@@ -1640,7 +1716,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 <rect x="14" y="18" width="128" height="205" rx="10" fill="#F3EFE7" stroke="#D2C9B8" />
                 <text x="78" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#767C86">2020–2024</text>
                 <text x="78" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#181A1F">One axis</text>
-                <rect x="34" y="86" width="88" height="92" rx="6" fill="#1E3A8A" opacity="0.85" />
+                <rect x="34" y="86" width="88" height="92" class="solid" rx="6" fill="#1E3A8A" opacity="0.85" />
                 <text x="78" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Pretraining</text>
                 <text x="78" y="140" text-anchor="middle" font-size="11" fill="#D5E0F7">Web text</text>
                 <text x="78" y="156" text-anchor="middle" font-size="11" fill="#D5E0F7">× parameters</text>
@@ -1681,7 +1757,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 <path d="M104 74 L124 74" stroke="#1B6B56" stroke-width="1.8" />
                 <polygon points="122,70 130,74 122,78" fill="#1B6B56" />
 
-                <rect x="132" y="52" width="102" height="44" rx="6" fill="#1B6B56" />
+                <rect x="132" y="52" width="102" height="44" class="solid" rx="6" fill="#1B6B56" />
                 <text x="183" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Verify</text>
                 <text x="183" y="86" text-anchor="middle" font-size="10.5" fill="#CBECE0">Compiler / Lean</text>
 
@@ -1703,7 +1779,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 <path d="M104 188 L124 188" stroke="#C84B31" stroke-width="1.8" />
                 <polygon points="122,184 130,188 122,192" fill="#C84B31" />
 
-                <rect x="132" y="166" width="102" height="44" rx="6" fill="#C84B31" />
+                <rect x="132" y="166" width="102" height="44" class="solid" rx="6" fill="#C84B31" />
                 <text x="183" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Train again</text>
                 <text x="183" y="200" text-anchor="middle" font-size="10.5" fill="#FADCD4">No outside check</text>
 
@@ -2051,7 +2127,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
             </thead>
             <tbody>
               <tr>
-                <td>Fundamental research<br/><span style="font-weight:400;font-size:0.8rem;color:#767C86;">Scaling, alternative approaches and AI for science</span></td>
+                <td>Fundamental research<br/><span style="font-weight:400;font-size:0.8rem;color:var(--ink-muted);">Scaling, alternative approaches and AI for science</span></td>
                 <td>
                   <div class="meter"><div class="meter-track"><div class="meter-fill high" style="width:88%"></div></div><span>High</span></div>
                   Access through a lab or a research partnership.
@@ -2070,7 +2146,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 </td>
               </tr>
               <tr>
-                <td>Core models and production systems<br/><span style="font-weight:400;font-size:0.8rem;color:#767C86;">Pretraining, post-training, distributed systems and private workflows</span></td>
+                <td>Core models and production systems<br/><span style="font-weight:400;font-size:0.8rem;color:var(--ink-muted);">Pretraining, post-training, distributed systems and private workflows</span></td>
                 <td>
                   <div class="meter"><div class="meter-track"><div class="meter-fill high" style="width:98%"></div></div><span>Very high</span></div>
                   Large clusters and difficult tasks from real deployments.
@@ -2089,7 +2165,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 </td>
               </tr>
               <tr>
-                <td>Narrow benchmark gains<br/><span style="font-weight:400;font-size:0.8rem;color:#767C86;">Local fixes for a fixed model and dataset</span></td>
+                <td>Narrow benchmark gains<br/><span style="font-weight:400;font-size:0.8rem;color:var(--ink-muted);">Local fixes for a fixed model and dataset</span></td>
                 <td>
                   <div class="meter"><div class="meter-track"><div class="meter-fill low" style="width:20%"></div></div><span>Very low</span></div>
                   A static public test may be the only feedback.
@@ -2108,7 +2184,7 @@ html[lang=en] .case-card,html[lang=en] .thesis-col{overflow-wrap:anywhere}
                 </td>
               </tr>
               <tr>
-                <td>Thin API integrations<br/><span style="font-weight:400;font-size:0.8rem;color:#767C86;">Generic model calls without distinctive data or model access</span></td>
+                <td>Thin API integrations<br/><span style="font-weight:400;font-size:0.8rem;color:var(--ink-muted);">Generic model calls without distinctive data or model access</span></td>
                 <td>
                   <div class="meter"><div class="meter-track"><div class="meter-fill low" style="width:25%"></div></div><span>Low</span></div>
                   The company may have resources the role never touches.
