@@ -222,14 +222,19 @@ photo.addEventListener('touchend',e=>{
  if(Math.abs(dx)>42 && Math.abs(dx)>1.6*Math.abs(dy))slide(currentPhoto+(dx>0?-1:1));
  startTouch=null;
 },{passive:true});
+const pageSummary=$('meta[name=description]');
+const englishSummary=pageSummary.content;
 function translate(){
  $$('[data-zh]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.zh));
- $('#world-map').alt=tr('Flag Counter — visitor map and total homepage views','Flag Counter 访客分布地图与主页累计浏览量');
+ const author=$('.author-name').textContent;
+ $('.headshot').alt=author;
+ $('.signature').setAttribute('aria-label',author);
+ pageSummary.content=tr(englishSummary,'林泓斌，香港科技大学（广州）研究助理。研究方向包括思维链的可控性、忠实性和可监控性、潜在推理、可解释人工智能与 AI 科学发现。');
  artButtons.forEach(b=>b.setAttribute('aria-label',tr(b.dataset.en,b.dataset.cn)));
  $('.switcher').setAttribute('aria-label',tr('Switch illustration','切换插画'));
  $('.filters').setAttribute('aria-label',tr('Filter papers by topic','按主题筛选论文'));
  $('.scene svg').setAttribute('aria-label',tr('A surfboard beside a band of white sea foam','一块冲浪板漂在白色海沫旁'));
- document.title=tr('Hongbin Lin · AI Research','Hongbin Lin · 人工智能研究');
+ document.title=author+tr(' · AI Research',' · 人工智能研究');
  albumLabels();plantLabel();describeControls();configure();experiment();setFilter(filter);
 }
 $('#locale').onclick=()=>{
@@ -263,19 +268,4 @@ $('#copy-email').onclick=async()=>{
  clearTimeout(clear);clear=setTimeout(()=>message.textContent='',2600)
 };
 translate();navstate();setArt(location.hash==='#haworthia'?'garden':'stars');
-// Load one counter image per public page view. Neither previews nor theme and language changes count.
-if(location.origin==='https://hongbinlin3589.github.io'){
- const map=$('#world-map');
- const loadMap=()=>{
-  if(document.visibilityState!=='visible')return;
-  document.removeEventListener('visibilitychange',loadMap);
-  map.onload=()=>{
-   map.hidden=false;
-   $('.map-status').hidden=true;
-  };
-  map.src='https://s05.flagcounter.com/map/OG2b/size_s/txt_0A3154/border_FFFFFF/pageviews_1/viewers_3/flags_0/';
- };
- if(document.visibilityState==='visible')loadMap();
- else document.addEventListener('visibilitychange',loadMap);
-}
 addEventListener('hashchange',()=>{if(location.hash==='#haworthia'){setArt('garden');$('#home').scrollIntoView()}});
