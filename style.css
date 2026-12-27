@@ -248,6 +248,7 @@ html[lang=zh-CN] .who h1{letter-spacing:.05em;font-size:17cqw;line-height:1.19}
 .visit-places:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 22px;max-height:134px;overflow-y:auto;padding:4px 6px;margin:0 -6px}
 .visit-places button{font-size:.96rem;line-height:1.4;color:var(--soft);display:flex;align-items:center;gap:9px;min-height:36px}
 .visit-places button:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pin);box-shadow:0 0 9px color-mix(in srgb,var(--pin) 85%,transparent)}
+.visit-places button[data-mapped=false]:before{background:transparent;box-shadow:inset 0 0 0 1px var(--dim)}
 .visit-places button:hover,.visit-places button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .visit-places small{color:var(--dim);font: .86rem var(--mono)}
 .visits-copy p{font-size:.9rem;color:var(--dim);line-height:1.7;max-width:29em;margin-top:17px;text-wrap:pretty}

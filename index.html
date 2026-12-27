@@ -26,13 +26,13 @@
   document.documentElement.dataset.theme=resolveTheme(initialAppearance);
   document.querySelector('meta[name=theme-color]').content=resolveTheme(initialAppearance)==='light'?'#ffffff':'#050a13';
 </script>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script defer src="work.js?v=4"></script>
 <script defer src="three-stars.js?v=4"></script>
 <script defer src="haworthia.js?v=6"></script>
 <script defer src="site.js?v=8"></script>
 <script defer src="art.js?v=5"></script>
-<script defer src="globe.js?v=1"></script>
+<script defer src="globe.js?v=2"></script>
 </head>
 <body>
 <a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
@@ -329,13 +329,13 @@
         <div><dt data-zh="国家和地区">Countries &amp; regions</dt><dd id="region-total">—</dd></div>
       </dl>
       <div class="visit-places" id="visit-places" hidden></div>
-      <p id="view-note"><span data-zh="自 2026 年 12 月 28 日起统计。">Since 28 December 2026.</span> <span data-zh="光点表示访客来源的国家或地区。">Each light marks a country or region.</span></p>
+      <p id="view-note"><span data-zh="自 2026 年 12 月 28 日起统计。">Since 28 December 2026.</span> <span data-zh="光点表示根据 IP 估算的城市。未定位到城市的浏览仍计入统计。">Lights mark cities estimated from IP addresses. Views without a city still count toward the totals.</span></p>
       <p id="view-status" role="status" hidden></p>
     </div>
     <figure class="globe-figure">
       <div class="globe-surface">
         <canvas id="earth" width="600" height="450" role="img" tabindex="0" aria-describedby="earth-help"></canvas>
-        <div class="earth-tag" hidden></div>
+        <div class="earth-tag" role="status" aria-live="polite" hidden></div>
       </div>
       <figcaption>
         <button id="earth-reset" type="button" class="iconbtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4 10a8 8 0 1 1 1 7"/></svg></button>
