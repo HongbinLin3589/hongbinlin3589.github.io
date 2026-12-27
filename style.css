@@ -206,6 +206,11 @@ html[lang=en] #collaborators [lang=zh-CN],html[lang=zh-CN] #collaborators [lang=
 .other-action i,.other-action .ico{width:16px;height:16px}
 .other-work:is(:hover,:focus-visible) .other-cover{border-color:var(--accent)}
 .other-work:is(:hover,:focus-visible) .other-action span{text-decoration:underline;text-underline-offset:4px}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #publications .paper,.other-work{transition:transform .18s ease-out,color .18s,background .18s,border-color .18s,box-shadow .18s}
+ #publications .paper:hover{transform:scale(1.015)}
+ .other-work:hover{transform:scale(1.025)}
+}
 @supports(grid-template-rows:subgrid){
  .other-work{display:grid;grid-row:span 6;grid-template-rows:subgrid}
 }
