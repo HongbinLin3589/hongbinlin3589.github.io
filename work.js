@@ -6,9 +6,11 @@ const works=[
  authors:'Hongbin Lin, Xinyue Xu, Juangui Xu, Ziye Chen, Yi Lu, Lijie Hu',
  url:'https://arxiv.org/abs/2612.33061',code:'https://github.com/HongbinLin3589/CABM'},
  {type:'interpretability',venue:'Preprint · 2026',title:'Controllable Concept Bottleneck Models',
+ coFirstCount:3,
  authors:'Hongbin Lin, Chenyang Ren, Juangui Xu, Zhengyu Hu, Cheng-Long Wang, Yao Shu, Hui Xiong, Jingfeng Zhang, Di Wang, Lijie Hu',
  url:'https://arxiv.org/abs/2601.00451'},
  {type:'science',venue:'Preprint · 2026',title:'ProteoCraft: Protein Design as Proposal-Verification Search',
+ coFirstCount:4,
  authors:'Fang Wu, Hongbin Lin, Bingchen Duan, Li Erran Li, Yuchen Wang, Mingxuan Cao, Yijun Ma, Yunxiang Mo, Yanchao Li, Kuan Pang, Juangui Xu, Zehong Wang, Xinyue Xu, Hanqun Cao, Dongwei Jiang, Jian Ma, Kejun Ying, Guanlue Li, Mingran Cao, Tianfan Fu, Yao Shu, Jure Leskovec, Yejin Choi',
  url:'https://arxiv.org/abs/2611.03963'},
  {type:'reasoning',venue:'NeurIPS 2026',title:'AR1-ZO: Topology-Aware Rank-1 Zeroth-Order Queries for High-Rank LoRA Fine-Tuning',
@@ -18,6 +20,7 @@ const works=[
  authors:'Ziye Chen, Hongbin Lin, Jie Li, Lijie Hu',
  url:'https://arxiv.org/abs/2605.20612'},
  {type:'interpretability',venue:'ICML 2025',title:'Editable Concept Bottleneck Models',
+ coFirstCount:3,
  authors:'Lijie Hu, Chenyang Ren, Zhengyu Hu, Hongbin Lin, Cheng-Long Wang, Zhen Tan, Weimin Lyu, Jingfeng Zhang, Hui Xiong, Di Wang',
  url:'https://proceedings.mlr.press/v267/hu25u.html'},
  {type:'industrial',venue:'ACM MM 2025',title:'Graph-Guided Dual-Level Augmentation for 3D Scene Segmentation',
@@ -53,14 +56,19 @@ function makePapers(topic,cn,cv=false){
  const link=(url,content)=>'<a target="_blank" rel="noopener" href="'+url+'">'+content+'</a>';
  const stage=cn?p.venue.replace('Preprint','预印本'):p.venue;
  const note=p.firstStudent?(cn?'（学生一作）':' (first student author)'):'';
- const authors=p.authors.replace('Hongbin Lin','<strong>Hongbin Lin</strong>'+note);
+ const credit=p.coFirstCount?'<span class="equal-note">* '+(cn?'共同第一作者':'Equal contribution')+'</span>':'';
+ const star='<sup title="'+(cn?'共同第一作者':'Co-first author')+'">*</sup>';
+ const authors=p.authors.split(', ').map((name,i)=>{
+  const label=name==='Hongbin Lin'?'<strong>'+name+'</strong>'+note:name;
+  return i<p.coFirstCount?label+star:label;
+ }).join(', ');
  const links=[];
  if(!cv){
   if(p.url)links.push(link(p.url,icon('file')+(cn?'论文':'Paper')));
   if(p.arxiv)links.push(link(p.arxiv,'arXiv'));
   if(p.code)links.push(link(p.code,icon('github')+(cn?'代码':'Code')));
  }
- return '<article class="paper"><p class="venue'+(p.venue.startsWith('Preprint')?' pre':'')+'">'+stage+'</p><div><h3>'+(p.url?link(p.url,p.title):p.title)+'</h3><p class="authors">'+authors+'</p>'+
+ return '<article class="paper"><p class="venue'+(p.venue.startsWith('Preprint')?' pre':'')+'">'+stage+credit+'</p><div><h3>'+(p.url?link(p.url,p.title):p.title)+'</h3><p class="authors">'+authors+'</p>'+
  (links.length?'<div class="paperlinks">'+links.join('')+'</div>':'')+'</div></article>'
  }).join('')
 }
