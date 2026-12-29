@@ -21,6 +21,17 @@ let yaw=115*rad,pitch=.4,dest=null,w=0,h=0,r=0,cx=0,cy=0;
 let land=null,mesh=null,rotation,interacting=false;
 const xyz=(lon,lat)=>[sin(lon)*cos(lat),sin(lat),cos(lon)*cos(lat)];
 const format=n=>n.toLocaleString(cn?'zh-CN':'en-US');
+// Owner-supplied counts, separate from measured traffic. Never sent to the API or cached.
+const manual=[
+ {country:'CN',city:'Guangzhou',zh:'广州',lat:23.1,lon:113.3,views:21},
+ {country:'CN',city:'Shanghai',zh:'上海',lat:31.2,lon:121.5,views:4},
+ {country:'CN',city:'Beijing',zh:'北京',lat:39.9,lon:116.4,views:14},
+ {country:'HK',city:'Hong Kong',zh:'香港',lat:22.3,lon:114.2,views:11}
+];
+const manualTotal=manual.reduce((sum,p)=>sum+p.views,0);
+// Only used when the live counter and local cache are both unavailable.
+// Public regional totals on 30 Dec 2026, including the earlier counter, before adjustments.
+const snapshot={views:73,countries:{AU:2,DE:42,JP:15,NL:2,TW:2,US:10}};
 // Keep the site labels stable across different browser locale databases.
 const locationNames={
  HK:['Hong Kong, China','中国香港'],
@@ -34,10 +45,10 @@ const locationName=code=>{
 function refreshText(){
  label('#earth-reset',tr('Reset globe','地球复位'));
  label('#earth-motion',gliding?tr('Pause rotation','暂停自转'):tr('Start rotation','开始自转'),gliding?'pause':'play');
- canvas.setAttribute('aria-label',tr('Interactive globe of approximate visitor cities','访客来源城市的三维地球，位置由 IP 估算'));
+ canvas.setAttribute('aria-label',tr('Interactive globe of approximate visitor cities','访客来源城市的三维地球，位置为城市概略位置'));
  const message=$('#view-status');
  message.hidden=!status;
- if(status)message.textContent=status==='offline'?tr('Showing the last saved counts.','当前显示上次读取的统计数据。'):tr('Visitor counts are temporarily unavailable.','暂时无法读取访问统计。');
+ if(status)message.textContent=status==='offline'?tr('Showing the last saved counts.','当前显示上次读取的统计数据。'):tr('Live counts unavailable. Showing regional totals as of 30 December 2026.','实时统计暂不可用，当前显示 2026 年 12 月 30 日的地区汇总。');
  if(!data)return;
  $('#visit-total').textContent=format(data.views);
  $('#region-total').textContent=format(places.length);
@@ -62,17 +73,33 @@ function refreshText(){
   return b
  }));
 }
-function showStats(s,stale=false){
+function showStats(s,source=''){
  if(!Number.isSafeInteger(s?.views)||s.views<0||!s.countries||typeof s.countries!=='object')throw Error('Invalid view count');
  const list=Object.entries(s.countries).filter(([code,n])=>/^[A-Z]{2}$/.test(code)&&Number.isSafeInteger(n)&&n>0);
  if(list.reduce((a,[,v])=>a+v,0)+(s.unknown||0)!==s.views)throw Error('Incomplete counts');
- data=s;status=stale?'offline':'';
+ // Merge into fresh objects on every render so reloads and cache reads never compound.
+ const cityRows=Array.isArray(s.cities)?s.cities.slice():[];
+ for(const p of manual){
+  const region=list.find(([code])=>code===p.country);
+  if(region)region[1]+=p.views;else list.push([p.country,p.views]);
+  let views=p.views;
+  for(let i=cityRows.length-1;i>=0;i--){
+   const row=cityRows[i];
+   if(row?.country!==p.country||typeof row.city!=='string'||!Number.isSafeInteger(row.views)||row.views<1)continue;
+   const name=row.city.trim().toLowerCase().replace(/市$/,'');
+   if(name!==p.city.toLowerCase() && name!==p.zh)continue;
+   views+=row.views;
+   cityRows.splice(i,1);
+  }
+  cityRows.push({...p,views});
+ }
+ data={views:s.views+manualTotal};status=source;
  // Keep country totals independent. Older views and incomplete lookups have
  // no city coordinates and must never be plotted at the country's center.
  places=list.sort((a,b)=>b[1]-a[1]).map(([code,views])=>({code,views,points:[]}));
  const regions=new Map(places.map(p=>[p.code,p]));
  cities=[];
- for(const row of Array.isArray(s.cities)?s.cities:[]){
+ for(const row of cityRows){
   const region=regions.get(row?.country);
   if(!region)continue;
   const {city,lat,lon,views}=row;
@@ -103,8 +130,8 @@ async function getTotals(){
   try{await query('POST');return}catch{}
  }
  try{await query('GET');return}catch{}
- try{showStats(JSON.parse(localStorage.getItem(key)),true);return}catch{}
- status='error';refreshText()
+ try{showStats(JSON.parse(localStorage.getItem(key)),'offline');return}catch{}
+ showStats(snapshot,'snapshot')
 }
 function visibleLoad(){
  if(document.visibilityState!=='visible')return;
@@ -288,9 +315,10 @@ function drawEarth(){
   if(z<.025)continue;
   markers.push({x,y,z,p});
  }
- markers.sort((a,b)=>a.z-b.z);
  let highlight;
  const key=hover||activeCity;
+ // Draw the selected city above nearby lights such as Guangzhou and Hong Kong.
+ markers.sort((a,b)=>Number(a.p.id===key)-Number(b.p.id===key)||a.z-b.z);
  for(const m of markers){
   const {x,y,z,p}=m;
   const on=p.id===key;
